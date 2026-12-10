@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niche Clarity Playbook</title>
+<meta name="claude:search" content="A step-by-step coaching playbook that takes a coach from a brain dump of ideas to a chosen niche, content pillars and finished Instagram, Facebook and LinkedIn profiles. Each step has an AI prompt to copy, a checkbox to track progress and a short note on what to do next. Laid out like an online course workbook with a sidebar roadmap and step cards.">
+<style>
+/* VOICE: plain, practical workbook a coach follows on their own
+   IDEA: printed course workbook, numbered step cards with copy-ready prompts
+   PICTURE: the step roadmap itself, plus the bio layout examples
+   COLOUR and TYPE: navy header, white cards, blue action, green progress (matches the Launch Bot guide)
+   LAYOUT: sticky sidebar roadmap, one column of step cards */
+:root{color-scheme:light dark;--navy:#10243a;--ink:light-dark(#193047,#e3ebf3);--muted:light-dark(#51677a,#9fb2c4);--line:light-dark(#d7e1e9,#2a3d52);--blue:light-dark(#135dbe,#6ea8f5);--bg:light-dark(#f3f7fb,#0d1a28);--card:light-dark(#fff,#13243a);--soft:light-dark(#f5f8fc,#0f1e30);--tint:light-dark(#e6eef9,#17304d);--green:light-dark(#0c7569,#4fc2b3);--mint:light-dark(#eef7f5,#102c2a);--amber:#e9ab40}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip}
+a{color:var(--blue);text-underline-offset:3px}
+button,input{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #f1a642;outline-offset:4px}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;background:var(--navy);color:#fff;padding:18px 4vw}
+header a{color:#fff;text-decoration:none}
+.brand{font-size:24px;letter-spacing:-1px;font-weight:850}.brand span{font-size:13px;letter-spacing:1.4px;font-weight:600;margin-left:12px;opacity:.85}
+header nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}header nav a:hover{text-decoration:underline}
+.layout{display:grid;grid-template-columns:265px minmax(0,1fr);max-width:1540px;margin:auto}
+aside{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 72px);overflow:auto;padding:28px 22px;border-right:1px solid var(--line)}
+aside a{display:block;text-decoration:none;font-size:14px;padding:7px 10px;border-radius:7px;line-height:1.4;color:var(--muted)}
+aside a:hover{background:var(--tint);color:var(--blue)}aside a.ok{color:var(--green)}aside a.ok::after{content:" ✓"}
+aside h3{font-size:13px;margin:20px 10px 6px;color:var(--ink)}
+.eyebrow{font-size:13px;font-weight:750;color:var(--green);margin:0 0 10px}
+.progress{padding:18px 10px;font-size:14px;border-top:1px solid var(--line);margin-top:20px}
+progress{display:block;width:100%;height:9px;margin:12px 0;accent-color:var(--green)}
+small{font-size:13px;line-height:1.5;display:block;color:var(--muted)}
+.text-button{border:0;background:none;color:var(--blue);padding:10px 0;font-size:14px}
+main{padding:44px clamp(16px,5vw,76px);min-width:0}
+.hero h1{font-size:clamp(34px,4.5vw,58px);line-height:1.08;letter-spacing:-1.5px;max-width:850px;margin:10px 0 22px;text-wrap:balance}
+.lead{font-size:20px;line-height:1.6;max-width:810px;color:var(--muted)}
+.panel{background:var(--card);border:1px solid var(--line);padding:clamp(20px,3vw,30px);border-radius:14px;margin:26px 0}
+h2{font-size:27px;line-height:1.25;letter-spacing:-.5px;margin:0 0 16px}
+p{margin:0 0 16px}li{margin:8px 0}
+.note{border-left:3px solid var(--amber);padding:8px 0 8px 17px;font-size:15px;color:var(--muted);margin:16px 0 0}
+.track-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0}
+.track-cards>a{display:block;color:var(--ink);text-decoration:none;background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:26px}
+.track-cards>a:hover{border-color:var(--blue)}.track-cards h2{font-size:23px;margin:8px 0}.track-cards strong{font-size:14px;color:var(--blue)}
+.section-heading{display:flex;flex-wrap:wrap;gap:16px 24px;justify-content:space-between;align-items:end;margin-top:50px}
+.search-label{font-size:14px;font-weight:650;min-width:235px}
+.search-label input{display:block;width:100%;padding:10px 12px;margin-top:5px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);font-size:16px}
+.part{font-size:15px;color:var(--muted);margin:46px 0 0}.part h2{color:var(--ink);margin:4px 0 6px}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:22px 0;overflow:hidden;scroll-margin-top:100px}
+.card-top{padding:26px 28px;border-bottom:1px solid var(--line)}
+.card-tag{font-size:13px;font-weight:800;color:var(--green)}
+.card-top h2{margin:8px 0}.card-top p{color:var(--muted)}
+.card-top ul{color:var(--muted);font-size:16px;padding-left:20px}
+.done{display:flex;align-items:center;gap:10px;font-size:15px;min-height:44px}
+.done input{width:20px;height:20px;accent-color:var(--green);flex-shrink:0}
+.skip{background:var(--tint);border-radius:9px;padding:12px 16px;font-size:15px;margin:0 0 16px}
+.prompt-block{padding:22px 28px;border-bottom:1px solid var(--line)}
+.prompt-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.prompt-label{font-size:14px;font-weight:700}
+.copy{border:0;border-radius:7px;background:var(--blue);color:#fff;padding:10px 16px;font-size:14px;font-weight:650;min-height:44px}
+:root:not([data-theme=dark]) .copy:hover{background:#0d4691}
+.prompt-text{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:16px;line-height:1.75;background:var(--soft);border-radius:9px;padding:22px;margin:10px 0 0}
+.next-step{padding:20px 28px;background:var(--mint);font-size:15px}
+.next-step strong{display:block;color:var(--green);font-size:13px;margin-bottom:4px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 0;padding:0;list-style:none}
+.links li{margin:0}.links a{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:15px;background:var(--soft)}
+.links a:hover{border-color:var(--blue)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0 0}
+.twocol div{background:var(--soft);border-radius:9px;padding:14px 18px;font-size:15px}
+.twocol h3{font-size:15px;margin:0 0 4px}.twocol ul{margin:0;padding-left:18px}
+.anatomy{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:14px}
+.anatomy img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+.anatomy ol{margin:0;padding-left:20px;font-size:15px;color:var(--ink)}
+.anatomy figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.empty{display:none;color:var(--muted)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}.track-cards,.twocol,.anatomy{grid-template-columns:1fr}header{position:static}}
+@media(max-width:600px){.prompt-block,.card-top,.next-step{padding-inline:18px}.prompt-text{padding:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#top">Niche Clarity<span>PLAYBOOK</span></a>
+  <nav><a href="#part-1">Part 1: Find your niche</a><a href="#part-2">Part 2: Set up your profiles</a></nav>
+</header>
+<div class="layout">
+<aside>
+  <p class="eyebrow" style="margin-left:10px">Your roadmap</p>
+  <a href="#top" style="font-weight:700">Start here</a>
+  <h3>Part 1: Find your niche</h3>
+  <nav id="nav1"></nav>
+  <h3>Part 2: Set up your profiles</h3>
+  <nav id="nav2"></nav>
+  <div class="progress">
+    <strong>Your progress</strong>
+    <progress id="bar" max="15" value="0"></progress>
+    <span id="count">0 of 15 steps done</span>
+    <small>Ticks are saved in this browser only.</small>
+    <button id="reset" class="text-button">Reset ticks</button>
+  </div>
+</aside>
+<main id="top">
+<section class="hero">
+  <p class="eyebrow">A practical guide you can follow</p>
+  <h1>Get clear on your niche, then make every profile say it</h1>
+  <p class="lead">Brain dump everything you could coach on, see who is already winning in each space, narrow it down by elimination, and lock in one niche with its pain states, dream states and bio. Then update Instagram, Facebook and LinkedIn so they all say the same thing.</p>
+</section>
+
+<section class="panel">
+  <h2>How to use each step</h2>
+  <ol>
+    <li>Open one chat with your AI (Claude or ChatGPT) and keep the whole playbook in that one chat, so it remembers your answers.</li>
+    <li>Press <strong>Copy prompt</strong>, paste it into the chat and fill in anything in square brackets.</li>
+    <li><strong>Do one prompt at a time.</strong> Wait for the full reply, read it, answer any questions, then move to the next prompt. Don't paste several prompts at once.</li>
+    <li>Talk, don't type. Use a voice-to-text app such as Wispr Flow to brain dump, as more comes out when you speak.</li>
+    <li>Tick the step when it's done. The green "What to do next" notes are for you, so don't paste them into the AI.</li>
+  </ol>
+  <p class="note">If a reply stops halfway, type "continue". If the AI can't browse the web for Steps 4 and 10, use a tool that can (Claude with web search, or ChatGPT with search turned on).</p>
+</section>
+
+<div class="track-cards">
+  <a href="#part-1"><strong>Steps 1–10</strong><h2>Part 1: Find your niche</h2>Brain dump, research, eliminate, choose, write your bio and content pillars.</a>
+  <a href="#part-2"><strong>Steps 11–15</strong><h2>Part 2: Set up your profiles</h2>Pinned posts, Facebook personal and business pages, LinkedIn, then check in with your coach.</a>
+</div>
+
+<div class="section-heading">
+  <div><h2 style="margin:0">Follow the steps in order</h2></div>
+  <label class="search-label">Search this guide (optional)<input id="q" type="search" placeholder="e.g. bio"></label>
+</div>
+<p class="empty" id="empty">No steps contain that word. Clear the box to see every step.</p>
+
+<div class="part" id="part-1"><span class="eyebrow">Part 1</span><h2>Find your niche</h2>Steps 1–10</div>
+
+<article id="s1" data-t="Brain dump">
+  <div class="card-top"><span class="card-tag">Step 1</span><h2>Brain dump</h2>
+    <p>Get everything out of your head before you judge any of it: every topic and niche idea, the problems you've overcome on your own journey, and everything you're passionate about talking about. Keep going past the obvious answers, because the useful ones usually come after "what else?"</p>
+    <label class="done"><input type="checkbox" data-s="1"> Mark step 1 done</label></div>
+  <div class="prompt-block"><div class="prompt-tools"><span class="prompt-label">Prompt 1</span><button class="copy">Copy prompt</button></div>
+<pre class="prompt-text">I'm a coach getting clear on my niche. Interview me to get a full brain dump. Ask me ONE question at a time and wait for my answer before asking the next.
+
+1. Give me a brain dump of all the different topics and niche ideas you have.
+2. Tell me the problems you have overcome on your own journey.
+3. What else? (Keep asking "What else?" until I say I'm done.)
+4. What are you passionate about talking about for your niche?
+5. For each problem, what exact words would someone say in their head when they have it? (e.g. "I always pick men with too much baggage")
+
+When I say I'm done, give me one clean bullet list of every topic, problem and passion I mentioned. Use my exact words where you can. Don't group, rank or filter anything yet.</pre></div>
+  <div class="next-step"><strong>What to do next</strong>Save the list. Those exact phrases from question 5 later become hooks and bio lines.</div>
+</article>
+
+<article id="s2" data-t="Existing client themes">
+  <div class="card-top"><span class="card-tag">Step 2</span><h2>Spot themes in your existing clients</h2>
+    <p>Look at the people you already help. Their problems tell you where you have proof and where people already pay you.</p>
+    <p class="skip"><strong>Skip this step</strong> if you have no existing clients, or if you want nothing to do with your current clients and don't want to attract more people like them.</p>
+    <label class="done"><input type="checkbox" data-s="2"> Mark step 2 done</label></div>
+  <div class="prompt-block"><div class="prompt-tools"><span class="prompt-label">Prompt 2</span><button class="copy">Copy prompt</button></div>
+<pre class="prompt-text">Now I'll tell you about the clients I see now. Ask me these one at a time:
+
+1. With all the clients you're seeing now, describe the problems they have.
+2. What do you work on with them?
+3. What common themes do you see, and help them with, again and again?
+
+Then list the recurring themes and patterns across my clients, and show which of them overlap with my brain dump from Step 1.</pre></div>
+  <div class="next-step"><strong>What to do next</strong>Anything that shows up in both lists, your journey and your clients, is a strong signal. Note it down.</div>
+</article>
+
+<article id="s3" data-t="Niche categories">
+  <div class="card-top"><span class="card-tag">Step 3</span><h2>Group it into niche categories</h2>
+    <p>Turn the brain dump into a short set of categories you can compare side by side.</p>
+    <label class="done"><input type="checkbox" data-s="3"> Mark step 3 done</label></div>
+  <div class="prompt-block"><div class="prompt-tools"><span class="prompt-label">Prompt 3</span><button class="copy">Copy prompt</button></div>
+<pre class="prompt-text">Put all of these topics and themes (my brain dump from Step 1 and my client themes from Step 2) into different niche categories.
+
+Give each category a short name and list the topics that sit under it. Aim for about six categories. Don't drop anything I said; if something doesn't fit, put it in its own category.</pre></div>
+  <div class="next-step"><strong>What to do next</strong>Read the categories before moving on. If two feel like the same thing, or one is muddy, ask the AI to merge or split them now. Everything after this step builds on these categories.</div>
+</article>
+
+<article id="s4" data-t="Competitor research">
+  <div class="card-top"><span class="card-tag">Step 4</span><h2>See who is already winning in each category</h2>
+    <p>Find the coaches already getting attention in each category, so you choose from what works in the market and not only from what's in your head.</p>
+    <label class="done"><input type="checkbox" data-s="4"> Mark step 4 done</label></div>
+  <div class="prompt-block"><div class="prompt-tools"><span class="prompt-label">Prompt 4</span><button class="copy">Copy prompt</button></div>
+<pre class="prompt-text">Now with these niche categories, give me five coaches online from each niche category.
+
+For each coach give me:
+- a link to their Instagram
+- links to any landing pages they have
+- links to any ads they're running (Meta Ad Library)
+- a link to their website
+- links to their top five highest-performing posts in the last 60 days
+
+Put all of this into a website, grouped by category.</pre></div>
+  <div class="next-step"><strong>What to do next: your homework</strong>Go through the website yourself. For every coach that came up:
+    <ul><li>Open and watch <strong>at least two different posts</strong>.</li><li>Read their <strong>bio</strong>.</li><li>Note the <strong>types of content you like</strong> (skits, talking to camera, carousels, stories, humour, deep teaching).</li></ul>
+    Voice-note your reactions as you go: who you liked, who you didn't, and why. You'll need them in Step 5.</div>
+</article>
+
+<article id="s5" data-t="Process Elimination rank">
+  <div class="card-top"><span class="card-tag">Step 5</span><h2>Process Elimination</h2>
+    <p>Rank what you saw. Clarity comes from crossing things off, not from adding more ideas.</p>
+    <label class="done"><input type="checkbox" data-s="5"> Mark step 5 done</label></div>
+  <div class="prompt-block"><div class="prompt-tools"><span class="prompt-label">Prompt 5</span><button class="copy">Copy prompt</button></div>
+<pre class="prompt-text">I've reviewed the coaches in every category. Ask me these one at a time:
+
+1. Which coaches are you liking, and which are you not liking? Why?
+2. Rank each niche category from 1 (most me) to 6 (least me).
+3. Who is your number one coach? Who's second? Rank your top five.
+4. What did you like about their bios and the types of content they post?
+
+Then confirm my top three categories in order, and tell me what patterns you notice in what I chose and what I rejected.</pre></div>
+  <div class="next-step"><strong>What to do next</strong>Be wary of picking huge names (such as Tony Robbins) as your main model. They can post about anything and still sell. Model coaches who are a few steps ahead of you and specific.</div>
+</article>
+
+<article id="s6" data-t="Top three categories themes problems pain dream states">
+  <div class="card-top"><span class="card-tag">Step 6</span><h2>Themes, problems, pain and dream states for your top three</h2>
+    <p>Before choosing, see what each of your top three categories would actually look like as a niche.</p>
+    <label class="done"><input type="checkbox" data-s="6"> Mark step 6 done</label></div>
+  <div class="prompt-block"><div class="prompt-tools"><span class="prompt-label">Prompt 6</span><button class="copy">Copy prompt</button></div>
+<pre class="prompt-text">The goal is to get niche clarity and understand the top five or six content themes I will post about.
+
+For each of my top three categories (1. [category], 2. [category], 3. [category]), give me, in a separate section per category:
+- the main content themes (five or six)
+- the top 3 core problems people would want to solve
+- the top 3 dream solutions to those problems
+- the top 6 pain states (painful patterns or inner blocks), with examples of how people would say each problem in their head
+- 6 dream states, one for each of those 6 pain states
+
+Base it on the coaches I liked: [your ranked top five].</pre></div>
+  <div class="next-step"><strong>What to do next</strong>Read all three side by side. Notice which one you could talk about every day for a year without running out of things to say.</div>
+</article>
+
+<article id="s7" data-t="Choose your niche category">
+  <div class="card-top"><span class="card-tag">Step 7</span><h2>Choose your niche category</h2>
+    <p>Pick one. By choosing the category you are also choosing everything you got for it in Step 6: its themes, problems, pain states and dream states. Those become your foundation.</p>
+    <label class="done"><input type="checkbox" data-s="7"> Mark step 7 done</label></div>
+  <div class="prompt-block"><div class="prompt-tools"><span class="prompt-label">Prompt 7</span><button class="copy">Copy prompt</button></div>
+<pre class="prompt-text">I've chosen [category] as my niche.
+
+Who exactly I help: [women / men / both], aged [range], who are [life stage or situation].
+
+Lock in the themes, core problems, dream solutions, pain states and dream states you gave for this category, adjusted for exactly who I help. Give them back to me as my final Niche Sheet, and leave out the other categories.</pre></div>
+  <div class="next-step"><strong>What to do next</strong>Decide who you help yourself. If you leave it out, the AI will pick for you (often "women"), and that should be your choice. Save the Niche Sheet somewhere you can find it again.</div>
+</article>
+
+<article id="s8" data-t="Instagram bio options layout">
+  <div class="card-top"><span class="card-tag">Step 8</span><h2>Write your bio</h2>
+    <p>Your bio tells a stranger in two seconds who you help and what to do next. Use the layout below. Save the example image and attach it to the prompt so the AI copies the structure.</p>
+    <figure class="anatomy" style="margin:0">
+      <div><img src="assets/bio-examples.webp" alt="Four example Instagram bios: a dementia care coach, a transformational coach shown in two versions, and a coeliac dietitian. Each has a name line with a niche keyword, a line saying who they help, a proof or credential line, and a call to action pointing to a link." width="944" height="1210" loading="lazy"><figcaption>Example bios to model. Attach this image to Prompt 8a.</figcaption></div>
+      <div><h3 style="font-size:16px;margin:0 0 8px">The layout we want</h3>
+        <ol>
+          <li><strong>Name field:</strong> Name | the niche keyword people search, e.g. "Amanda | Transformational Coach".</li>
+          <li><strong>Who you help and the result:</strong> "For women who…" or "I help [who] [result] so they can [dream state]."</li>
+          <li><strong>The problem or angle:</strong> the specific thing you fix, in their words.</li>
+          <li><strong>Proof or credibility:</strong> "500+ clients helped", "Lawyer turned healer", a qualification.</li>
+          <li><strong>Call to action with ⬇️</strong> to a free resource or a call.</li>
+          <li><strong>Link</strong> to that resource.</li>
+        </ol>
+        <p class="note">Short lines, one idea each, one or two emojis to lead the eye. Personality is fine (see "The case against self doubt"), as long as the niche is still clear.</p></div>
+    </figure>
+    <label class="done"><input type="checkbox" data-s="8"> Mark step 8 done</label></div>
+  <div class="prompt-block"><div class="prompt-tools"><span class="prompt-label">Prompt 8a</span><button class="copy">Copy prompt</button></div>
+<pre class="prompt-text">I've attached screenshots of how I want my Instagram bio laid out.
+
+Based on my Niche Sheet and the layout in these screenshots, give me 5 to 10 Instagram bio examples. Number them. For each one include the name field, the "who I help" line, the problem or angle line, a proof line, and a call to action with ⬇️.</pre></div>
+  <div class="prompt-block"><div class="prompt-tools"><span class="prompt-label">Prompt 8b (after you've picked your favourite three)</span><button class="copy">Copy prompt</button></div>
+<pre class="prompt-text">I like numbers [#], [#] and [#], in that order. Build five more possible Instagram bios with variations of those three, using the same template. Number them.</pre></div>
+  <div class="next-step"><strong>What to do next</strong>Pick the one that sounds like you: the one you'd be proud to say out loud. That is your bio. Put it on Instagram now.</div>
+</article>
+
+<article id="s9" data-t="Content pillars pain dream states">
+  <div class="card-top"><span class="card-tag">Step 9</span><h2>Lock your content pillars to your bio</h2>
+    <p>Your six pain states and dream states become your content pillars: everything you post should land in one of them.</p>
+    <label class="done"><input type="checkbox" data-s="9"> Mark step 9 done</label></div>
+  <div class="prompt-block"><div class="prompt-tools"><span class="prompt-label">Prompt 9</span><button class="copy">Copy prompt</button></div>
+<pre class="prompt-text">I've chosen bio number [#]: "[paste bio]".
+
+Now give us the six pain states and dream states that relate to this bio. These will be my content pillars. Include examples of how my audience would say each pain state in their head.
+
+Then give me the top 3 core problems and the top 3 solutions from what you see.</pre></div>
+  <div class="next-step"><strong>What to do next</strong>Each pain state is a content pillar. The "in their head" phrases make good skits and hooks.</div>
+</article>
+
+<article id="s10" data-t="Top posts per pillar content ideas website">
+  <div class="card-top"><span class="card-tag">Step 10</span><h2>Find proven content for each pillar</h2>
+    <p>Don't guess what to post. Find what already works in each pillar and model it in your own words and style.</p>
+    <label class="done"><input type="checkbox" data-s="10"> Mark step 10 done</label></div>
+  <div class="prompt-block"><div class="prompt-tools"><span class="prompt-label">Prompt 10</span><button class="copy">Copy prompt</button></div>
+<pre class="prompt-text">For each of my six pain states (my content pillars), find the top five highest-performing videos or posts per pain-state category from coaches in this niche, so I can use them for content ideas. Include the link, the view or like count, and one line on why it worked.
+
+Then put my chosen bio and everything below it (Niche Sheet, content pillars, core problems, solutions and these top posts) into the website, all updated.</pre></div>
+  <div class="next-step"><strong>What to do next</strong>Bookmark the website. That's your niche on one page and your content bank for the next 90 days.</div>
+</article>
+
+<div class="part" id="part-2"><span class="eyebrow">Part 2</span><h2>Set up your profiles</h2>Steps 11–15. Every profile should match your new niche and bio.</div>
+
+<article id="s11" data-t="Pinned Instagram posts hero's journey carousel">
+  <div class="card-top"><span class="card-tag">Step 11</span><h2>Create your pinned Instagram posts</h2>
+    <p>Your pinned posts are the first thing a new visitor reads. Start with your story: an 8-slide carousel based on your hero's journey, using Luke's example as the model.</p>
+    <ul class="links">
+      <li><a href="https://docs.google.com/document/d/1UnqmjPh6z_o_ypNBXPWwgRgd29dGxj00t1RSF-ycjTg/edit?tab=t.sa97z7qvlfpt">Luke's story and hero's journey (example)</a></li>
+      <li><a href="https://www.canva.com/design/DAHBBVWWP80/Yc14DYYsZZzF93JHzsNBlw/view?utm_content=DAHBBVWWP80&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=publishsharelink&amp;mode=preview">Canva carousel template</a></li>
+      <li><a href="https://www.loom.com/share/4c00a0244fb8433ca85d83a0da5ba410">Canva tutorial (Loom)</a></li>
+      <li><a href="https://drive.google.com/file/d/1R2N08b5WrnYVexnW4G_3lVLuaygCCnea/view?usp=sharing">How to post a carousel on Instagram</a></li>
+    </ul>
+    <label class="done"><input type="checkbox" data-s="11"> Mark step 11 done</label></div>
+  <div class="prompt-block"><div class="prompt-tools"><span class="prompt-label">Prompt 11a: write your hero's journey</span><button class="copy">Copy prompt</button></div>
+<pre class="prompt-text">Help me write my hero's journey in 8 parts. Interview me ONE question at a time, then write it in my voice:
+
+1. The Ordinary World: what did life look like before anything worked?
+2. The Desire: what did you want?
+3. The Struggle: what did you try that failed?
+4. The Wall: what was your breaking point?
+5. The Epiphany: what new belief changed everything?
+6. The New Path: what was your first action?
+7. The Transformation: what does life look like now (results, numbers, who you've helped)?
+8. The Invitation: what do you want the reader to know is possible for them?
+
+Only use facts I give you. Don't invent results.</pre></div>
+  <div class="prompt-block"><div class="prompt-tools"><span class="prompt-label">Prompt 11b: turn it into carousel slides</span><button class="copy">Copy prompt</button></div>
+<pre class="prompt-text">Using the structure of this story in the eight steps, write one sentence from each step that I could put on a photo for an Instagram carousel story, using Luke's example.
+
+[Upload your whole story and screenshots of Luke's carousel slides.]</pre></div>
+  <div class="next-step"><strong>What to do next</strong>Build the 8 slides in Canva, post the carousel with this caption, then pin it to the top of your profile:<br>
+    <em>Comment HEAL or TRANSFORMATION to get the exact framework I used to go from [your struggle] to [your transformation].</em></div>
+</article>
+
+<article id="s12" data-t="Facebook personal page banner profile picture bio">
+  <div class="card-top"><span class="card-tag">Step 12</span><h2>Update your Facebook personal page</h2>
+    <p>Set up your banner, profile photo and bio so your personal page shows you as the authority in your niche.</p>
+    <div class="twocol">
+      <div><h3>Banner: do</h3><ul><li>High-resolution photo of you, or you with your audience</li><li>Full body, upper body or headshot</li><li>Text positioned clear of your profile pic on mobile and desktop</li><li>You with your message, your Facebook group or your core offer</li></ul></div>
+      <div><h3>Banner: don't</h3><ul><li>Pixelated or stock images</li><li>A generic quote you didn't write</li><li>Half your head cut off</li><li>Text hidden behind your profile pic</li></ul></div>
+      <div><h3>Profile photo</h3><ul><li>Clear, well-lit, upper body or headshot</li><li>Shows your personality</li><li>The same photo on Facebook, Instagram and LinkedIn</li><li>Caption it with a short quote of yours or your story</li></ul></div>
+      <div><h3>Bio</h3><ul><li>Your business listed as your current work (not your old day job)</li><li>Your one-sentence message as the intro</li><li>Featured photos of your offers, book or group</li><li>A clear call to action, and a public profile</li></ul></div>
+    </div>
+    <ul class="links" style="margin-top:16px">
+      <li><a href="https://docs.google.com/document/d/116gRM_UFgJ0xvJmwe_mrqWiDfT6SoW47p0b9V7O-8tY/edit">Facebook personal page guide</a></li>
+      <li><a href="https://www.canva.com/design/DAGATmdzTrE/ukwNTdnp3IuyMeUZGchU7A/edit?utm_content=DAGATmdzTrE&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=sharebutton">Edit your banner in Canva</a></li>
+      <li><a href="https://www.loom.com/share/ab61303ba45a47b08281ea08c9e49dd4">20-min setup walkthrough (Loom)</a></li>
+    </ul>
+    <label class="done"><input type="checkbox" data-s="12"> Mark step 12 done</label></div>
+  <div class="prompt-block"><div class="prompt-tools"><span class="prompt-label">Prompt 12</span><button class="copy">Copy prompt</button></div>
+<pre class="prompt-text">Using my Niche Sheet and my chosen Instagram bio, write my Facebook personal page content:
+
+1. Three options for my one-sentence message for the Intro (under 101 characters each).
+2. Three options for the headline text on my banner (short; it has to read clearly on a phone).
+3. A caption for my profile photo: a short quote of mine with one or two emojis.
+4. What to list as my current work, e.g. "Founder at [business name]".
+5. A call to action telling visitors what to do next (join my group, book a call, or grab my free resource).</pre></div>
+  <div class="next-step"><strong>What to do next</strong>Watch the 20-minute walkthrough, then edit the Canva banner and update your page.</div>
+</article>
+
+<article id="s13" data-t="Facebook business page">
+  <div class="card-top"><span class="card-tag">Step 13</span><h2>Update your Facebook business page</h2>
+    <p>Use the same rules as your personal page: same photo, same message, same niche.</p>
+    <ul class="links">
+      <li><a href="https://docs.google.com/document/d/1rIlwzCSi8WnwhcEKawbXBhiU4EwuPnu_slxXPkzKow8/edit">Facebook business page guide</a></li>
+      <li><a href="https://www.loom.com/share/0592133033f249588fec821cec43f8db">8-min setup walkthrough (Loom)</a></li>
+    </ul>
+    <label class="done"><input type="checkbox" data-s="13"> Mark step 13 done</label></div>
+  <div class="prompt-block"><div class="prompt-tools"><span class="prompt-label">Prompt 13</span><button class="copy">Copy prompt</button></div>
+<pre class="prompt-text">Using my Niche Sheet and my Facebook personal page content, write my Facebook business page:
+
+1. Page name options (my name, or my name plus the niche keyword).
+2. The best page category to choose.
+3. A short Intro (under 101 characters) that matches my one-sentence message.
+4. A longer About / Details section (3–5 short paragraphs: who I help, the problems I solve, how I work, and the next step).
+5. Which action button to use (Book Now, Send Message or Sign Up) and why.</pre></div>
+  <div class="next-step"><strong>What to do next</strong>Watch the 8-minute walkthrough and update the page. Link your personal page to it ("Founder at [page name]").</div>
+</article>
+
+<article id="s14" data-t="LinkedIn profile">
+  <div class="card-top"><span class="card-tag">Step 14</span><h2>Update your LinkedIn profile</h2>
+    <p>Same principles again, so someone who finds you on LinkedIn gets the same message as on Instagram and Facebook.</p>
+    <ul class="links">
+      <li><a href="https://docs.google.com/document/d/1gnJzkzYU25f_Fc5WFt0ChDSe66RwbyLImU0UH0lqE00/edit">LinkedIn profile guide</a></li>
+      <li><a href="https://www.loom.com/share/55c384111ca04a078bb403ce8243c1b5">8-min setup walkthrough (Loom)</a></li>
+    </ul>
+    <label class="done"><input type="checkbox" data-s="14"> Mark step 14 done</label></div>
+  <div class="prompt-block"><div class="prompt-tools"><span class="prompt-label">Prompt 14</span><button class="copy">Copy prompt</button></div>
+<pre class="prompt-text">Using my Niche Sheet and my Instagram and Facebook bios, write my LinkedIn profile:
+
+1. Three headline options (under 220 characters) that say who I help and the result.
+2. An About section (under 2,600 characters) in my voice: who I help, the problems I solve, a short version of my story, proof, and a call to action.
+3. My current position entry for my coaching business.
+4. Three ideas for my Featured section (e.g. my pinned carousel, free resource, book a call).
+5. Text for my banner image.</pre></div>
+  <div class="next-step"><strong>What to do next</strong>Watch the walkthrough, then update LinkedIn using the same profile photo as Facebook and Instagram.</div>
+</article>
+
+<article id="s15" data-t="Check in with your coach share answers">
+  <div class="card-top"><span class="card-tag">Step 15</span><h2>Check in with your coach</h2>
+    <p>Before you start posting, share your answers with your coach so they can check it all fits together: niche, bio, pillars and profiles.</p>
+    <label class="done"><input type="checkbox" data-s="15"> Mark step 15 done</label></div>
+  <div class="prompt-block"><div class="prompt-tools"><span class="prompt-label">Prompt 15</span><button class="copy">Copy prompt</button></div>
+<pre class="prompt-text">Put together a one-page summary of my niche work to share with my coach:
+
+- my chosen niche category, and exactly who I help
+- my 3 core problems and 3 dream solutions
+- my 6 content pillars (pain state → dream state)
+- my final Instagram bio
+- my Facebook personal intro, Facebook business intro and LinkedIn headline
+- my 8 pinned carousel sentences
+- any questions or doubts I still have
+
+Keep it short and easy to scan.</pre></div>
+  <div class="next-step"><strong>What to do next</strong>Send the summary, your niche website link and screenshots of your updated profiles to your coach. Wait for their OK before you start posting content from your pillars.</div>
+</article>
+</main>
+</div>
+<script>
+{
+const arts=[...document.querySelectorAll('article')];
+const K='ncp-done';let done={};
+try{done=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}};
+const nav1=document.getElementById('nav1'),nav2=document.getElementById('nav2');
+arts.forEach((a,i)=>{const l=document.createElement('a');l.href='#'+a.id;l.id='n'+a.id;l.textContent=(i+1)+'. '+a.querySelector('h2').textContent;(i<10?nav1:nav2).appendChild(l)});
+const render=()=>{let n=0;document.querySelectorAll('[data-s]').forEach(c=>{const on=!!done[c.dataset.s];c.checked=on;if(on)n++;document.getElementById('ns'+c.dataset.s).classList.toggle('ok',on)});document.getElementById('bar').value=n;document.getElementById('count').textContent=n+' of 15 steps done'};
+document.querySelectorAll('[data-s]').forEach(c=>c.addEventListener('change',()=>{done[c.dataset.s]=c.checked;save();render()}));
+document.getElementById('reset').addEventListener('click',()=>{done={};save();render()});
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.closest('.prompt-block').querySelector('.prompt-text').textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(b.closest('.prompt-block').querySelector('.prompt-text'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl/Cmd+C'}setTimeout(()=>b.textContent='Copy prompt',2200)}));
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let shown=0;arts.forEach(a=>{const hit=!v||a.textContent.toLowerCase().includes(v)||a.dataset.t.toLowerCase().includes(v);a.style.display=hit?'':'none';if(hit)shown++});document.querySelectorAll('.part').forEach(p=>p.style.display=v?'none':'');document.getElementById('empty').style.display=shown?'none':'block'});
+render();
+}
+</script>
+</body>
+</html>
